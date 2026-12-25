@@ -40,6 +40,8 @@ runs:
       run: |
         set -euo pipefail
         install -m 0755 "${{ runner.temp }}/gosonic-bin/gosonic" /usr/local/bin/gosonic
+        # The build stage bind-mounts this. Docker would create it as root.
+        mkdir -p target/sonic
         args=(ci run)
         if [[ -n "${{ inputs.matrix }}" ]]; then
           args+=(--matrix "${{ inputs.matrix }}")

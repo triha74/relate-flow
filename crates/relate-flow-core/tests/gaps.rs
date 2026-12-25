@@ -293,3 +293,98 @@ fn a_result_on_a_step_without_results_is_refused() {
         "unexpected_field"
     );
 }
+
+#[test]
+fn contradictory_flags_are_usage_errors() {
+    let flow = Flow::open(":memory:").unwrap().on("plan");
+    flow.goal(Some("g".into()), None).unwrap();
+    flow.add(bare("a")).unwrap();
+    let mut placed = bare("b");
+    placed.before = Some("a".into());
+    placed.after = Some("a".into());
+    assert_eq!(code(flow.add(placed).unwrap_err()), "usage");
+    let pair = parse_pair("invoice=ok").unwrap();
+    let mut conditions = bare("b");
+    conditions.when = vec![pair.clone()];
+    conditions.when_any = vec![vec![pair.clone()]];
+    assert_eq!(code(flow.add(conditions).unwrap_err()), "usage");
+    let cleared = SetStep {
+        id: "a".into(),
+        actor: Some("worker".into()),
+        no_actor: true,
+        ..SetStep::default()
+    };
+    assert_eq!(code(flow.set(cleared).unwrap_err()), "usage");
+    let both = SetStep {
+        id: "a".into(),
+        when: Some(vec![pair.clone()]),
+        when_any: Some(vec![vec![pair]]),
+        ..SetStep::default()
+    };
+    assert_eq!(code(flow.set(both).unwrap_err()), "usage");
+}
+
+#[test]
+fn a_repeated_add_must_name_the_same_place() {
+    let flow = Flow::open(":memory:").unwrap().on("plan");
+    flow.goal(Some("g".into()), None).unwrap();
+    flow.add(bare("a")).unwrap();
+    let mut after = bare("b");
+    after.after = Some("a".into());
+    flow.add(after.clone()).unwrap();
+    flow.add(after).unwrap();
+    let mut before = bare("a");
+    before.before = Some("b".into());
+    flow.add(before).unwrap();
+    let mut moved = bare("b");
+    moved.before = Some("a".into());
+    assert_eq!(code(flow.add(moved).unwrap_err()), "step_differs");
+    let show = flow.show().unwrap();
+    assert_eq!(show["steps"].as_array().unwrap().len(), 2);
+}
+
+#[test]
+fn execute_and_report_refuse_what_they_cannot_run() {
+    let flow = Flow::open(":memory:").unwrap().on("plan");
+    let pair = |key: &str, value: &str| (key.to_string(), value.to_string());
+    let done = |step: &str, agent: &str| Report {
+        step: step.into(),
+        agent: agent.into(),
+        outcome: Outcome::Succeeded,
+        result: None,
+        note: Some("done".into()),
+        because: None,
+        artifact: None,
+        artifact_hash: None,
+    };
+    let execute = |name: &str, inputs| code(flow.execute(name.into(), inputs).unwrap_err());
+    assert_eq!(execute("run", vec![]), "no_plan");
+    assert_eq!(
+        code(flow.report(done("only", "worker")).unwrap_err()),
+        "no_plan"
+    );
+    flow.goal(Some("g".into()), None).unwrap();
+    flow.add(bare("only")).unwrap();
+    assert_eq!(execute("run", vec![]), "draft_open");
+    assert_eq!(
+        code(flow.report(done("only", "worker")).unwrap_err()),
+        "draft_open"
+    );
+    flow.commit(false).unwrap();
+    assert_eq!(execute("skill", vec![]), "bad_slug");
+    assert_eq!(execute("run", vec![pair("", "v")]), "empty_field");
+    assert_eq!(execute("run", vec![pair("k", "")]), "empty_field");
+    assert_eq!(
+        execute("run", vec![pair("k", "v"), pair("k", "w")]),
+        "duplicate_value"
+    );
+    let run = drive(&flow);
+    assert_eq!(
+        code(run.report(done("only", "No")).unwrap_err()),
+        "bad_slug"
+    );
+    assert_eq!(
+        code(run.report(done("missing", "worker")).unwrap_err()),
+        "unknown_step"
+    );
+}

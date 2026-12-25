@@ -48,9 +48,16 @@ copy() {
 }
 
 if [[ "$mode" == "seed" ]]; then
-  [[ -d "$cargo_home/registry" ]] && copy "$home_volume" registry "$cargo_home/registry" in
-  [[ -d "$cargo_home/git" ]] && copy "$home_volume" git "$cargo_home/git" in
-  [[ -d "$host_target" ]] && copy "$target_volume" "$subdir" "$host_target" in
+  # Use if, not &&: a missing directory on a cold cache must not fail the script.
+  if [[ -d "$cargo_home/registry" ]]; then
+    copy "$home_volume" registry "$cargo_home/registry" in
+  fi
+  if [[ -d "$cargo_home/git" ]]; then
+    copy "$home_volume" git "$cargo_home/git" in
+  fi
+  if [[ -d "$host_target" ]]; then
+    copy "$target_volume" "$subdir" "$host_target" in
+  fi
 else
   copy "$home_volume" registry "$cargo_home/registry" out
   copy "$home_volume" git "$cargo_home/git" out

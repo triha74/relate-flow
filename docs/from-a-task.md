@@ -165,7 +165,7 @@ relate-flow invoice commit
 ```
 
 ```json
-{"added":["parse","verify-vendor","verify-pricing","verify-discounts","escalate","human-review","pay","close-rejected"],"frontier":["parse"],"kept":[],"removed":[],"reopened":[],"version":1}
+{"version":1,"kept":[],"reopened":[],"added":["parse","verify-vendor","verify-pricing","verify-discounts","escalate","human-review","pay","close-rejected"],"removed":[],"frontier":["parse"]}
 ```
 
 `frontier` is the first step with nothing left to wait for. Here that is `parse`, which is the step the agent meant to run first. `commit` writes version 1. The first lease comes from `next`.
@@ -173,7 +173,7 @@ relate-flow invoice commit
 The committed plan is a template. `next` on it is refused, and the fix is the command that copies it:
 
 ```json
-{"error":{"code":"not_a_run","fix":"relate-flow invoice execute NAME","message":"invoice is a template","retryable":false}}
+{"error":{"code":"not_a_run","message":"invoice is a template","fix":"relate-flow invoice execute NAME","retryable":false}}
 ```
 
 ## One invoice becomes a case
@@ -184,7 +184,7 @@ relate-flow invoice execute inv-1042 \
 ```
 
 ```json
-{"execution":"inv-1042","inputs":{"case":"Northwind, INV-1042, billed 10000."},"template":"invoice","version":1}
+{"execution":"inv-1042","template":"invoice","version":1,"inputs":{"case":"Northwind, INV-1042, billed 10000."}}
 ```
 
 `inv-1042` is a copy of template version 1. The template stays reusable. A later `revise` on `inv-1042` changes the case. From here, `next` and `report` name `inv-1042`.

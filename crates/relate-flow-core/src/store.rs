@@ -90,13 +90,16 @@ impl State {
 }
 
 pub fn load(conn: &mut Connection) -> Result<State, FlowError> {
-    let nodes = count(conn, "MATCH (n) RETURN count(n) AS c")?;
-    let plans = count(conn, "MATCH (p:Plan) RETURN count(p) AS c")?;
-    if nodes > 0 && plans == 0 {
+    let foreign = count(
+        conn,
+        "MATCH (n) WHERE NOT (n:Plan OR n:Step OR n:Attempt OR n:Memory OR n:Scope OR n:Subject) \
+         RETURN count(n) AS c",
+    )?;
+    if foreign > 0 {
         return Err(FlowError::refusal(
             "foreign_store",
-            "the store already holds a graph and it is not a relate-flow plan",
-            "open an empty directory, or a store relate-flow created",
+            "the store holds a label that relate-flow and relate-semantic do not write",
+            "open an empty directory, or a store one of those tools created",
         ));
     }
     let mut state = State {

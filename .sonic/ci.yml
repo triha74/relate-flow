@@ -12,7 +12,7 @@ project:
 
 runners:
   docker-cli: docker.io/library/docker:27-cli
-  sonic-rust: localhost/relate-flow-sonic-rust:1.88
+  sonic-rust: localhost/relate-flow-sonic-rust:1.99
 
 matrix:
   scenario:
@@ -32,7 +32,7 @@ actions:
     environment:
       DOCKER_CONFIG: /tmp/docker-config
     commands:
-      - docker build -t localhost/relate-flow-sonic-rust:1.88 -f .sonic/docker/sonic-rust.Dockerfile .sonic/docker
+      - docker build -t localhost/relate-flow-sonic-rust:1.99 -f .sonic/docker/sonic-rust.Dockerfile .sonic/docker
 
 suites:
   smoke-test:

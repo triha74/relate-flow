@@ -1,20 +1,21 @@
 ---
 source: crates/relate-flow/tests/cmd_show.rs
+assertion_line: 21
 expression: show
 ---
 {
-  "basedOn": null,
-  "draft": true,
-  "goal": "Pay it",
-  "kind": "template",
   "plan": "plan",
+  "kind": "template",
+  "draft": true,
+  "basedOn": null,
+  "goal": "Pay it",
   "retries": 3,
   "steps": [
     {
-      "doneWhen": "recorded",
       "id": "parse",
-      "produces": "invoice",
-      "title": "Parse"
+      "title": "Parse",
+      "doneWhen": "recorded",
+      "produces": "invoice"
     }
   ]
 }

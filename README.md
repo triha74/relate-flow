@@ -4,6 +4,26 @@ Relate Flow embeds [Relate](https://github.com/relatedb/relate) and keeps many n
 
 The binary is `relate-flow`. It is not a runtime: it does not run steps or judge a `doneWhen`.
 
+## Download
+
+Prebuilt binaries for Linux and macOS are published on [GitHub Releases](https://github.com/triha74/relate-flow/releases/latest):
+
+| Platform | Architecture | Download |
+| --- | --- | --- |
+| macOS | Apple Silicon (`arm64`) | [relate-flow-macos-aarch64.tar.gz](https://github.com/triha74/relate-flow/releases/latest/download/relate-flow-macos-aarch64.tar.gz) |
+| macOS | Intel (`x86_64`) | [relate-flow-macos-x86_64.tar.gz](https://github.com/triha74/relate-flow/releases/latest/download/relate-flow-macos-x86_64.tar.gz) |
+| Linux | `x86_64` | [relate-flow-linux-x86_64.tar.gz](https://github.com/triha74/relate-flow/releases/latest/download/relate-flow-linux-x86_64.tar.gz) |
+| Linux | `arm64` | [relate-flow-linux-aarch64.tar.gz](https://github.com/triha74/relate-flow/releases/latest/download/relate-flow-linux-aarch64.tar.gz) |
+
+Checksums are available in [SHA256SUMS.txt](https://github.com/triha74/relate-flow/releases/latest/download/SHA256SUMS.txt).
+
+To download and extract the binary directly (example for macOS Apple Silicon):
+
+```bash
+curl -fsSL https://github.com/triha74/relate-flow/releases/latest/download/relate-flow-macos-aarch64.tar.gz | tar -xz
+./relate-flow --version
+```
+
 ## Quick start
 
 ```bash

@@ -1,8 +1,9 @@
 ---
 source: crates/relate-flow/tests/cmd_revise.rs
+assertion_line: 20
 expression: draft
 ---
 {
-  "basedOn": 1,
-  "draft": true
+  "draft": true,
+  "basedOn": 1
 }

@@ -1,10 +1,11 @@
 ---
 source: crates/relate-flow/tests/cmd_report.rs
+assertion_line: 43
 expression: redact(&body)
 ---
 {
+  "step": "parse",
   "attempt": "a1",
   "outcome": "succeeded",
-  "result": "ok",
-  "step": "parse"
+  "result": "ok"
 }

@@ -1,18 +1,19 @@
 ---
 source: crates/relate-flow/tests/cmd_log.rs
+assertion_line: 32
 expression: redact(&log)
 ---
 {
   "attempts": [
     {
-      "agent": "invoices",
-      "finishedAt": "[time]",
       "id": "a1",
-      "leaseUntil": "[time]",
-      "note": "done",
-      "outcome": "succeeded",
+      "step": "parse",
+      "agent": "invoices",
       "startedAt": "[time]",
-      "step": "parse"
+      "outcome": "succeeded",
+      "note": "done",
+      "leaseUntil": "[time]",
+      "finishedAt": "[time]"
     }
   ]
 }

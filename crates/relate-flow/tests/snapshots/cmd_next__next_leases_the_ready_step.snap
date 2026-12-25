@@ -1,18 +1,19 @@
 ---
 source: crates/relate-flow/tests/cmd_next.rs
+assertion_line: 25
 expression: redact(&leased)
 ---
 {
   "action": "run",
   "step": {
-    "attempt": "a1",
-    "doneWhen": "recorded",
     "id": "parse",
+    "attempt": "a1",
+    "title": "Parse",
+    "doneWhen": "recorded",
+    "needs": [],
     "inputs": {
       "case": "the case"
     },
-    "leaseUntil": "[time]",
-    "needs": [],
-    "title": "Parse"
+    "leaseUntil": "[time]"
   }
 }

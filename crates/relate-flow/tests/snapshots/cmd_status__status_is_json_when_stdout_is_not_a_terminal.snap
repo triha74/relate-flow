@@ -1,14 +1,15 @@
 ---
 source: crates/relate-flow/tests/cmd_status.rs
+assertion_line: 21
 expression: status
 ---
 {
-  "draft": true,
   "steps": [
     {
-      "actor": "invoices",
+      "id": "parse",
       "disposition": "ready",
-      "id": "parse"
+      "actor": "invoices"
     }
-  ]
+  ],
+  "draft": true
 }

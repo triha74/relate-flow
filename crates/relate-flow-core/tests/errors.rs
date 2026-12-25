@@ -80,6 +80,19 @@ fn foreign_store_is_refused() {
 }
 
 #[test]
+fn a_semantic_graph_opens_as_no_plan() {
+    let dir = tempfile::tempdir().unwrap();
+    let db = Database::open(dir.path().to_str().unwrap()).unwrap();
+    let mut conn = db.connect().unwrap();
+    conn.query("CREATE (:Memory {slot: 'org/widget-price/1'})")
+        .unwrap();
+    drop(conn);
+    drop(db);
+    let flow = Flow::open(dir.path().to_str().unwrap()).unwrap().on("plan");
+    assert_eq!(code(flow.show().unwrap_err()), "no_plan");
+}
+
+#[test]
 fn draft_and_plan_presence_codes() {
     let flow = flow();
     assert_eq!(code(flow.show().unwrap_err()), "no_plan");

@@ -1,16 +1,17 @@
 ---
 source: crates/relate-flow/tests/cmd_commit.rs
+assertion_line: 22
 expression: committed
 ---
 {
+  "version": 1,
+  "kept": [],
+  "reopened": [],
   "added": [
     "parse"
   ],
+  "removed": [],
   "frontier": [
     "parse"
-  ],
-  "kept": [],
-  "removed": [],
-  "reopened": [],
-  "version": 1
+  ]
 }

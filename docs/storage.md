@@ -2,7 +2,7 @@
 
 One directory is one Relate database and holds many named plans. A name is one lineage: the committed head and, when a revision is open, its draft. `:memory:` is accepted by the library for tests. A second process that opens the directory gets `Error::Locked`.
 
-If the database has nodes and none of them are `:Plan`, the command refuses with `foreign_store`. An empty store is a new plan.
+The same directory may also hold a relate-semantic graph (`Memory`, `Scope`, `Subject`). A label neither tool writes is refused with `foreign_store`. An empty store, or a store that holds only claims, is a new plan.
 
 ## Labels
 

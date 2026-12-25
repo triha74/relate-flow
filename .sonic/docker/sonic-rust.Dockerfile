@@ -17,12 +17,12 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/* \
     && git config --system --add safe.directory /workspace
 
-# Rust 1.88.0 matches rust-toolchain.toml. The toolchain lives outside
+# Rust 1.99.1 matches rust-toolchain.toml. The toolchain lives outside
 # /root so a stage running as the host uid can execute it. /cargo-home
 # and /cargo-target are the cache mounts; mode 1777 lets that uid write
 # a volume Docker initialized as root.
 RUN curl --proto '=https' --tlsv1.2 -fsSL https://sh.rustup.rs \
-        | sh -s -- -y --default-toolchain 1.88.0 --profile minimal \
+        | sh -s -- -y --default-toolchain 1.99.1 --profile minimal \
             --component rustfmt,clippy,llvm-tools-preview \
     && cargo install cargo-llvm-cov --locked \
     && chmod -R a+rX /usr/local/rustup /usr/local/cargo \

@@ -1,22 +1,23 @@
 ---
 source: crates/relate-flow/tests/cmd_explain.rs
+assertion_line: 29
 expression: explained
 ---
 {
+  "step": "child",
   "disposition": "pending",
-  "draft": true,
-  "lastAttempt": null,
+  "why": "waiting on parse",
+  "needs": [
+    "parse"
+  ],
+  "when": [],
+  "whenAny": [],
   "missing": {
     "needs": [
       "parse"
     ],
     "tokens": []
   },
-  "needs": [
-    "parse"
-  ],
-  "step": "child",
-  "when": [],
-  "whenAny": [],
-  "why": "waiting on parse"
+  "lastAttempt": null,
+  "draft": true
 }

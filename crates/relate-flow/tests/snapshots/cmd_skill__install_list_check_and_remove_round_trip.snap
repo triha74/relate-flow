@@ -1,11 +1,12 @@
 ---
 source: crates/relate-flow/tests/cmd_skill.rs
+assertion_line: 12
 expression: installed
 ---
 {
+  "skill": "relate-flow",
+  "version": "0.1.0",
   "agents": [
     "cursor"
-  ],
-  "skill": "relate-flow",
-  "version": "0.1.0"
+  ]
 }
